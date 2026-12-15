@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko" data-gen-char1="1" data-gen-char2="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20261112</title>
+  <script id="enty-theme-boot">
+    (function () {
+      var root = document.documentElement;
+      function readable(hex) {
+        var f = function (i) {
+          var v = parseInt(hex.substr(i, 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        var L = 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5);
+        return 1.05 / (L + 0.05) >= (L + 0.05) / 0.0567 ? "#ffffff" : "#0d141d";
+      }
+      try {
+        var hash = (location.hash.match(/theme=([^&]+)/) || [])[1];
+        var raw = hash
+          ? atob(decodeURIComponent(hash))
+          : localStorage.getItem("enty-theme") || "{}";
+        var state = JSON.parse(raw) || {};
+        var mode = "light";
+        if (mode === "auto") {
+          mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.setAttribute("data-theme", mode);
+        var custom = (state.custom || {})[mode] || {};
+        for (var key in custom) {
+          if (!/^#[0-9a-f]{6}$/i.test(custom[key])) continue;
+          root.style.setProperty("--accent-" + key, custom[key]);
+          if (key === "char1" || key === "char2") {
+            root.style.setProperty("--on-" + key, readable(custom[key]));
+          }
+        }
+      } catch (e) {
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem("enty-avatars") || "{}");
+        var rules = "";
+        var accounts = {"char1":"@2EON","char2":"@IDEA"};
+        for (var name in accounts) {
+          var gen = root.getAttribute("data-gen-" + name);
+          var url = gen && saved[name + ":" + gen];
+          if (!url || url.slice(0, 11) !== "data:image/") continue;
+          var at = '.ttobot-status[data-account="' + accounts[name] + '"] .ttobot-avatar';
+          rules += at + '{background-image:url("' + url + '");background-size:cover;background-position:center}';
+          rules += at + " img{visibility:hidden}";
+        }
+        if (rules) {
+          var style = document.createElement("style");
+          style.id = "enty-avatar-style";
+          style.textContent = rules;
+          document.head.appendChild(style);
+        }
+      } catch (e) {
+      }
+      try {
+        if (window.self !== window.top) root.classList.add("in-pane");
+      } catch (e) {
+        root.classList.add("in-pane");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style/ttobot.css">
+</head>
+<body>
+<div class="ttobot-log">
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(발걸음이 조금 들떴다. 작게 노래를 흥얼거린다.) <em>'우리는 같은 것에서 기인해요. 의심하지 마세요. 의심하지 마세요….'</em></p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 12일 오후 10:38</div><a hidden href="https://cosmosenso.site/@IDEA/117603742634367945">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 평소에 비해서 꽤 오래 방해하지 않았다. 잠시금 흥얼거리는 소리를 귀에 담는다. 이윽고 틈이 생기면, 그제야 묻고. ) 그 부분이 가장 마음에 드셨나요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 12일 오후 11:35</div><a hidden href="https://cosmosenso.site/@2EON/117603965428585849">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>응. (우리는 어느 날의 대화에서 마이크를 쓰지 않기로 했으니 가까이 다가선다.) 도서관에서 봤던, '침식에 관하여'라는 책. 기억 나?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 13일 오전 1:13</div><a hidden href="https://cosmosenso.site/@IDEA/117604354239628815">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 어느 순간부터는 이 정도의 거리가 익숙해졌다. 당신 말에는 짧게 고갤 끄덕였고. ) 그럼요. 태어난 순간부터 외부의 침식을 받으며 자란다며 시작하는 책 말씀이시죠?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 14일 오후 9:53</div><a hidden href="https://cosmosenso.site/@2EON/117614891847120240">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>응. 그거 말인데, 노래 가사랑 겹쳐서 불러본다면 꽤 명확한 주제를 드러내고 있는 게 아닌가 해서. <em>같은 것에서 기인한다.</em> 태초 원상의 의지가 하나였다면 지금은 둘로 나뉜 게 아닐까.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 15일 오전 10:19</div><a hidden href="https://cosmosenso.site/@IDEA/117617825433194518">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 당신 말처럼 나뉘었다면, ) 음. 우주의 순환이 불안정하게 흔들린 기점부터?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 16일 오후 9:01</div><a hidden href="https://cosmosenso.site/@2EON/117626010212234253">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그렇게 되겠지. 우주의 순환은 어떤 순간을 기점으로 흔들렸다, 그리고 우리는 우주의 '헤일로'를 수거한다⋯ 결국 방주가 문제였던 게 아닐까 싶어. (그저 가설이지만.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 17일 오전 2:11</div><a hidden href="https://cosmosenso.site/@IDEA/117627229428577056">원본</a></div>
+</div>
+  <script src="../search.js"></script>
+  <script src="../manifest.js"></script>
+  <script src="../theme.js"></script>
+</body>
+</html>

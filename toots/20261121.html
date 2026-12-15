@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko" data-gen-char1="1" data-gen-char2="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20261121</title>
+  <script id="enty-theme-boot">
+    (function () {
+      var root = document.documentElement;
+      function readable(hex) {
+        var f = function (i) {
+          var v = parseInt(hex.substr(i, 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        var L = 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5);
+        return 1.05 / (L + 0.05) >= (L + 0.05) / 0.0567 ? "#ffffff" : "#0d141d";
+      }
+      try {
+        var hash = (location.hash.match(/theme=([^&]+)/) || [])[1];
+        var raw = hash
+          ? atob(decodeURIComponent(hash))
+          : localStorage.getItem("enty-theme") || "{}";
+        var state = JSON.parse(raw) || {};
+        var mode = "light";
+        if (mode === "auto") {
+          mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.setAttribute("data-theme", mode);
+        var custom = (state.custom || {})[mode] || {};
+        for (var key in custom) {
+          if (!/^#[0-9a-f]{6}$/i.test(custom[key])) continue;
+          root.style.setProperty("--accent-" + key, custom[key]);
+          if (key === "char1" || key === "char2") {
+            root.style.setProperty("--on-" + key, readable(custom[key]));
+          }
+        }
+      } catch (e) {
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem("enty-avatars") || "{}");
+        var rules = "";
+        var accounts = {"char1":"@2EON","char2":"@IDEA"};
+        for (var name in accounts) {
+          var gen = root.getAttribute("data-gen-" + name);
+          var url = gen && saved[name + ":" + gen];
+          if (!url || url.slice(0, 11) !== "data:image/") continue;
+          var at = '.ttobot-status[data-account="' + accounts[name] + '"] .ttobot-avatar';
+          rules += at + '{background-image:url("' + url + '");background-size:cover;background-position:center}';
+          rules += at + " img{visibility:hidden}";
+        }
+        if (rules) {
+          var style = document.createElement("style");
+          style.id = "enty-avatar-style";
+          style.textContent = rules;
+          document.head.appendChild(style);
+        }
+      } catch (e) {
+      }
+      try {
+        if (window.self !== window.top) root.classList.add("in-pane");
+      } catch (e) {
+        root.classList.add("in-pane");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style/ttobot.css">
+</head>
+<body>
+<div class="ttobot-log">
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(설계된 존재, 주입된 기억, 그중 나는 '적합'⋯⋯ 들뜬 발걸음이 복도를 누빈다.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 21일 오후 10:17</div><a hidden href="https://cosmosenso.site/@IDEA/117654620991586839">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 발걸음만큼 표정도 밝은지, 잠시 그 낯을 살핀다. ) 어디로 가시나요, 이데아?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 21일 오후 11:09</div><a hidden href="https://cosmosenso.site/@2EON/117654826120846743">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(표정 또한 들떴다. 뺨이 상기되어 있다.) 글쎄. 지금이라면 이 행성 끝까지 돌아볼 수 있을 것 같은 마음이야. 신선한 공기가 마시고 싶으니 바깥으로 갈까 했어.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 7:22</div><a hidden href="https://cosmosenso.site/@IDEA/117659594760706773">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 그 모습에 의문이 들었기에 구태여 꺼내 짚는다. ) 당신께서 가지고 있던 기억이 거짓일지도 모른다는데······ 정말로 괜찮아요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 9:06</div><a hidden href="https://cosmosenso.site/@2EON/117660003901452841">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>거짓이라서 좋은 건데. 모든 기억은 실재했던 것이 아니며 어떤 주체에 의해 꾸며진 기억이지. 아마도 나는 99번째의 이데아⋯⋯ 그간의 '이데아'가 어떤 사람이었을지, 그들도 지금의 '나'와 마찬가지로 굴었을지. 그런 걸 생각하면 재미있잖아. (연구소의 문을 열고 바깥으로 나간다. 비가 오고 있었고, 그 덕에 우리의 말은 조금 묻히게 되었다.) 매 삶이 항상 같지는 않았을 것 아냐. 그렇다면 나의 의지는 무엇으로 구성되어 있을까⋯⋯.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 9:45</div><a hidden href="https://cosmosenso.site/@IDEA/117660157823158054">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 제겐 이미 순응한 주제이기에 그리 흥미롭게 느껴지진 않지만, 들떠 보이는 당신을 조용히 구경한다. 이쪽이 훨씬 재밌다는 말은 구태여 꺼내지 않고. ) 계속해 반복해도 의지는 변함이 없는 것이었을까요? 기억이 근간을 이루도록 얼추 짜맞춰 설계되어 있다면, 기억을 되짚어 보면 의지도 알 수 있을 거라고 생각했는데···. ( 그저 가정이다. 여전히 앰프는 꺼진 채였기에, 빗소리에 목소리의 일부가 가려진다. ) 짐작 가는 것은 있으세요? 이번 생의 이데아의 것이요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 23일 오전 11:05</div><a hidden href="https://cosmosenso.site/@2EON/117663305063941818">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>코어가 되는 의지는 있었을 거라는 게 내 추측. 가설일 뿐이지만. (비 내리는 곳으로 발걸음을 옮긴다. 젖은 머리카락을 넘기면 시야는 어느 정도 확보가 되었다.) '상실과 그리움'. 이것들은 좋은 방향이 아니더라도 나를 나아가게 만들었어. 그것이 도망이든 아니든 나는 움직일 수밖에 없었고. 이번 생의 이온을 이루는 의지는 무엇일까.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 23일 오후 5:54</div><a hidden href="https://cosmosenso.site/@IDEA/117664910320853482">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 빗줄기가 뺨을 타고 흘러내리자, 손바닥으로 가볍게 쓸어낸다. 꼭 작은 일탈을 하는 기분이다. ) 설령 도망을 갔더라도, 이번 생의 이데아가 택한 길인걸요. 제가 좋아하는 이데아는, 그런 모습을 띠고 있고요.저는, '체념과 순응'. 그리고 약간의 용기를 쥔 것 같아요. 무어든 빠르게 납득하고 쉬이 흘려보내려곤 하지만 아주 용감한 사람은 아니라 겁을 먹기도 하고. 묘하게 형편없죠. ( 겹을 씌운 소리는 아니었지만, 일부는 노이즈가 섞인 듯 미세하게 떨리기도 했다. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 23일 오후 9:24</div><a hidden href="https://cosmosenso.site/@2EON/117665737351095591">원본</a></div>
+</div>
+  <script src="../search.js"></script>
+  <script src="../manifest.js"></script>
+  <script src="../theme.js"></script>
+</body>
+</html>

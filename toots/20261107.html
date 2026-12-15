@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" data-gen-char1="1" data-gen-char2="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20261107</title>
+  <script id="enty-theme-boot">
+    (function () {
+      var root = document.documentElement;
+      function readable(hex) {
+        var f = function (i) {
+          var v = parseInt(hex.substr(i, 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        var L = 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5);
+        return 1.05 / (L + 0.05) >= (L + 0.05) / 0.0567 ? "#ffffff" : "#0d141d";
+      }
+      try {
+        var hash = (location.hash.match(/theme=([^&]+)/) || [])[1];
+        var raw = hash
+          ? atob(decodeURIComponent(hash))
+          : localStorage.getItem("enty-theme") || "{}";
+        var state = JSON.parse(raw) || {};
+        var mode = "light";
+        if (mode === "auto") {
+          mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.setAttribute("data-theme", mode);
+        var custom = (state.custom || {})[mode] || {};
+        for (var key in custom) {
+          if (!/^#[0-9a-f]{6}$/i.test(custom[key])) continue;
+          root.style.setProperty("--accent-" + key, custom[key]);
+          if (key === "char1" || key === "char2") {
+            root.style.setProperty("--on-" + key, readable(custom[key]));
+          }
+        }
+      } catch (e) {
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem("enty-avatars") || "{}");
+        var rules = "";
+        var accounts = {"char1":"@2EON","char2":"@IDEA"};
+        for (var name in accounts) {
+          var gen = root.getAttribute("data-gen-" + name);
+          var url = gen && saved[name + ":" + gen];
+          if (!url || url.slice(0, 11) !== "data:image/") continue;
+          var at = '.ttobot-status[data-account="' + accounts[name] + '"] .ttobot-avatar';
+          rules += at + '{background-image:url("' + url + '");background-size:cover;background-position:center}';
+          rules += at + " img{visibility:hidden}";
+        }
+        if (rules) {
+          var style = document.createElement("style");
+          style.id = "enty-avatar-style";
+          style.textContent = rules;
+          document.head.appendChild(style);
+        }
+      } catch (e) {
+      }
+      try {
+        if (window.self !== window.top) root.classList.add("in-pane");
+      } catch (e) {
+        root.classList.add("in-pane");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style/ttobot.css">
+</head>
+<body>
+<div class="ttobot-log">
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 빙고판 아래 공백에 동기들 이름을 하나씩 적고 있다. 도장깨기라도 하려는 듯이··· )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 10:32</div><a hidden href="https://cosmosenso.site/@2EON/117575408156733750">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>이름 먼저 적고 행동하려고? (의아한 낯.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 10:37</div><a hidden href="https://cosmosenso.site/@IDEA/117575426061128814">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>네. 이렇게 체크해두면 빠진 사람 없이 모두와 할 수 있잖아요. 마침 잘 왔네요, 이데아. 안 그래도 가장 첫 번째로 이름을 적어 두었거든요. ( 같이 채워준다는 허락도 받지 않았는데, 네 이름 위로 선 하나 긋는다. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 10:43</div><a hidden href="https://cosmosenso.site/@2EON/117575451070662759">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>가장 첫 번째라니 기쁘네⋯⋯ 어느 항목에다 적어뒀는지 말해봐. (맞춰서 하겠다는 의미다.) 그나저나 빠진 사람 없이 모두랑 할 생각이라니 열정이 넘치는구나.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 10:46</div><a hidden href="https://cosmosenso.site/@IDEA/117575463634907000">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>업무 핑계로 모두와 가까워질 수 있는 기회가 생겼는걸요. 이걸 안 하면 바보죠. ( 동기 여럿 바보 만드는 발언. ) 이데아에게 필요할 거라 생각해서 여기 적어두었어요. 운동이요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 10:56</div><a hidden href="https://cosmosenso.site/@2EON/117575503480496418">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그렇게 동기 여럿을 바보로 만드시겠다. (조금 웃다가 이어지는 말에는 눈에 띄게 시무룩해진다.) ⋯⋯ 꼭 그거여야만 해?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 11:02</div><a hidden href="https://cosmosenso.site/@IDEA/117575525988561853">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>귀여운 애칭 아닌가요? 바보. ( 시무룩한 모습에 조금 당황했지만 금방 수긍한다. ) 바라지 않으시다면 다른 것도 괜찮고요···? 운동 싫어하세요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 11:23</div><a hidden href="https://cosmosenso.site/@2EON/117575607582868474">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>좋아하는 편은 아니지. 몸 움직이는 건 귀찮고, 또⋯⋯. (먼 곳에 시선 두었다가 돌아온다.) 운동하러 갈까? 샌드백도 있대, 피트니스 센터에.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 7일 오후 11:59</div><a hidden href="https://cosmosenso.site/@IDEA/117575749173612438">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 시선을 좇았다가 이내 당신 쪽으로 거두어 둔다. ) 그러면 무리가 되지 않는 선에서 가볍게 움직이고 와요. 어쩐지 오늘은 운동이 즐거울 수도 있잖아요? 샌드백을 치면서 스트레스를 푸는 건 어떠신가요? 싫은 상대가 있을 때에 그렇게 하면 기분이 나아질 수도 있다고 들었거든요. ( 그런 상대가 있는지부터 물었어야 하는 거 아닌가. 이어 피트니스센터 쪽으로 찬찬히 발걸음을 옮긴다. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 8일 오후 4:26</div><a hidden href="https://cosmosenso.site/@2EON/117579631983827918">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그럴 정도로 싫어하는 사람은 없는데. (웃는다. 당신이 걷기 시작하면 뒤따라 걷는다.) 샌드백 치다가 손목 나가면 어쩌지. 그런 초심자들 많대⋯⋯. (운동에 있어서는 걱정이 앞서는 타입이다.) 당신은 평소에 운동 좀 하는 편인가.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 8일 오후 6:29</div><a hidden href="https://cosmosenso.site/@IDEA/117580116056576864">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그렇다면 좋아하는 사람을 생각하면서 샌드백을 치는 건가요? ( 다시 나온 이분법적 사고. 단순하게 생각하곤 옅게 웃는다. ) 이곳에 오기 전엔 업무 중에 가볍게 몸 쓰는 일들이 있어서 따로 운동할 생각은 안 했는데······ ( 해야 하나요? 라고 묻는 듯한 표정이다. 이내 센터에 도착하면, 문을 열어 잡아둔다. ) 오늘 샌드백 치다가 손목 나간 초심자 중 한 명이 될 수도 있겠네요? ( 과연 농담으로 끝날지 모를 일이지만. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 9일 오후 8:55</div><a hidden href="https://cosmosenso.site/@2EON/117586349998451177">원본</a></div>
+</div>
+  <script src="../search.js"></script>
+  <script src="../manifest.js"></script>
+  <script src="../theme.js"></script>
+</body>
+</html>

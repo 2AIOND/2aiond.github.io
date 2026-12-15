@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko" data-gen-char1="1" data-gen-char2="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20261119</title>
+  <script id="enty-theme-boot">
+    (function () {
+      var root = document.documentElement;
+      function readable(hex) {
+        var f = function (i) {
+          var v = parseInt(hex.substr(i, 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        var L = 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5);
+        return 1.05 / (L + 0.05) >= (L + 0.05) / 0.0567 ? "#ffffff" : "#0d141d";
+      }
+      try {
+        var hash = (location.hash.match(/theme=([^&]+)/) || [])[1];
+        var raw = hash
+          ? atob(decodeURIComponent(hash))
+          : localStorage.getItem("enty-theme") || "{}";
+        var state = JSON.parse(raw) || {};
+        var mode = "light";
+        if (mode === "auto") {
+          mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.setAttribute("data-theme", mode);
+        var custom = (state.custom || {})[mode] || {};
+        for (var key in custom) {
+          if (!/^#[0-9a-f]{6}$/i.test(custom[key])) continue;
+          root.style.setProperty("--accent-" + key, custom[key]);
+          if (key === "char1" || key === "char2") {
+            root.style.setProperty("--on-" + key, readable(custom[key]));
+          }
+        }
+      } catch (e) {
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem("enty-avatars") || "{}");
+        var rules = "";
+        var accounts = {"char1":"@2EON","char2":"@IDEA"};
+        for (var name in accounts) {
+          var gen = root.getAttribute("data-gen-" + name);
+          var url = gen && saved[name + ":" + gen];
+          if (!url || url.slice(0, 11) !== "data:image/") continue;
+          var at = '.ttobot-status[data-account="' + accounts[name] + '"] .ttobot-avatar';
+          rules += at + '{background-image:url("' + url + '");background-size:cover;background-position:center}';
+          rules += at + " img{visibility:hidden}";
+        }
+        if (rules) {
+          var style = document.createElement("style");
+          style.id = "enty-avatar-style";
+          style.textContent = rules;
+          document.head.appendChild(style);
+        }
+      } catch (e) {
+      }
+      try {
+        if (window.self !== window.top) root.classList.add("in-pane");
+      } catch (e) {
+        root.classList.add("in-pane");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style/ttobot.css">
+</head>
+<body>
+<div class="ttobot-log">
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(연구소 복도를 거닌다. 아무 문이나 열어젖힌다.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 19일 오후 10:24</div><a hidden href="https://cosmosenso.site/@IDEA/117643324197155684">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>뭐가 있어요? ( 뒤에서 빼꼼. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 19일 오후 10:34</div><a hidden href="https://cosmosenso.site/@2EON/117643364222753713">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>지금까지 발견한 건 죄 서류긴 해. 그래도 여기서 머무를 수 있다고 하니 생필품이나 필요한 물자가 있을까 싶어서 열어보고 다니는 중⋯⋯. (다음 문도 열어본다.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 19일 오후 11:17</div><a hidden href="https://cosmosenso.site/@IDEA/117643532998516228">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>연구하시는 분들은 연구소에서 집처럼 지내며 많은 시간을 보내신다고 하던데 이것저것 두고 쓰셨으면 좋았을 텐데요. (  연구소에 발 들이는 것은 처음이라 확인되지 않은 것을 농조로 늘어두며 뒤에서 기웃거린다. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 19일 오후 11:24</div><a hidden href="https://cosmosenso.site/@2EON/117643560906025522">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(문 너머는 온통 책장이다. 이번에도 허탕인 셈이다.) 그러니까 말이야. 기왕이면 샤워실 같은 것도 있으면 좋겠고. 사실 나는 담배가 제일 급하긴 한데. (다음 문도 열어본다. 그곳은 누군가 썼던 방으로 보였다.) 오. 이번에는 제대로 찾은 것 같기도.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오전 12:02</div><a hidden href="https://cosmosenso.site/@IDEA/117643708644100840">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>한 번도 담배 피우실 때 따라가 본 적이 없어서 몰랐는데, 하루에 몇 개비씩 피우셨어요? ( 금단 현상 같은 게 있을까 싶어 묻다가 생활감이 묻어나오는 방을 기웃거린다. 왜인지 서랍부터 열어 보고 ······ ) 자주 쓰는 물건들은 이런 데 두지 않나 해서요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오전 12:50</div><a hidden href="https://cosmosenso.site/@2EON/117643896518847072">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>한 갑⋯⋯ 조금 안 되게? 특별한 일 없으면 한 시간에 하나씩⋯⋯⋯. (금단 현상도 있다. 당신들 앞에서 티를 내진 않았겠으나. 서랍을 열면 가족 사진으로 보이는 것과 종이 몇 장이 있다.) 가족 사진인 것 같지? 옆에 놓인 건 편지려나.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오전 2:06</div><a hidden href="https://cosmosenso.site/@IDEA/117644197295467046">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그 정도면 애연가라 불려도 되겠는걸요. ( 비뚜름하게 웃어 보인다. 말에 옅은 걱정이 묻어난다. ) 묻는 것이 늦었지만··· 이데아는 오래 사는 것에는 관심 없어요? ( 편지는 두고, 가족사진을 조심스레 들어 보인다. ) 이데아께서 떠나는 날, 어머니는 뭐라 하셨어요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오전 8:45</div><a hidden href="https://cosmosenso.site/@2EON/117645766753751438">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>'끝'이 있으니 영원할 수 있다고 믿어서. 당신은 오래 사는 것에 관심 없고? (가족 사진에 시선을 둔다. 오래간 머물렀다.) 연락 안 했어. 그러니 내가 떠난 줄도 모를 거야. 아마.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오전 11:22</div><a hidden href="https://cosmosenso.site/@IDEA/117646383790316952">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 당신께서 바라시는 영원이란, ) 추억인가요? 아직 먼 미래는 모르겠어요. 그렇지만 하루를 최선을 다해 살다 보면 시간이야 금방 흐르겠지요. ( 그렇게 끝이 올 테고. 기간은 어떻든 상관 없다는 기색이다. ) 왜 먼저 연락하지는 않으셨어요? 어머니를 좋아하셨잖아요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오후 5:23</div><a hidden href="https://cosmosenso.site/@2EON/117647801918303189">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>아마 그럴 것 같아. (말끝이 흐리다. 길게 이어지는 듯도 했다.) 내가 좋아하는 것만큼 그 사람이 날 좋아하는지를 알 수 없었으니까. 마음의 무게가 다르면 힘든 건 더 좋아하는 쪽이지. 그래서 난 포기를 택했어. (숨을 들이마신다.) 그 사람, 아직 나에게 한 번도 연락한 적 없어. 내가 포기하는 게 맞았던 거야⋯⋯.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오후 5:58</div><a hidden href="https://cosmosenso.site/@IDEA/117647941797481336">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 호흡 끝 남을 무게를 가만히 가늠해 본다. ) 어린 시절엔 어머니가 당신 세계의 전부였을지 몰라도 이제는 아무것도 재지 않고 맹목적으로 사랑을 하기에는 너무 커버린 어른이 되었잖아요. ( 언젠가 당신이 들려주었던 말을 떠올린다. 그 마음에 아주 같진 않아도, ) 어머니께서도 알고 계시지 않을까요. 그 맹목적인 마음을 다 받아 주지 못했다는 걸 아셨기에··· 미안하다며 눈물을 보이신 게 아닐까 해서요. ( 짐작일 뿐, 정해진 답을 알려 줄 사람은 없다. 하지만 곁에서 그 마음을 느꼈던 당신이라면 그 답에 가장 가까이 닿을 수 있을 테지. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 20일 오후 11:15</div><a hidden href="https://cosmosenso.site/@2EON/117649186581728796">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(아니. 안 돼. 이해하고 싶지 않다. 그러니 시야에 들어차는 가족사진을 당신 품 안으로 밀어버린다. 나는 정말 더는 어떤 이해도 하고 싶지 않다. 사랑했다는 말로는 내 유년기의 어떤 아픔도 치료하지 못한다.) 그냥 내가 그 사람을 미워하게 둬. 말한 적 있었나. 당신은 나를 자꾸만 돌아보게 하고 나를 헤집어 둔다고. 그쯤 해. 싫어⋯.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 21일 오전 2:41</div><a hidden href="https://cosmosenso.site/@IDEA/117649996279387699">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 엄지로 가족사진을 찬찬히 쓸어 보인다. 이 무렵 나는 이해가 아닌 순응을 하였고 목소리를 높여 본 적도 없다. 그런데 어째서 당신에게는 이리도 이해를 바라게 되는지. ) 추억은 몇 년이 지나도 변함이 없지만 감정은 달라지기 마련이니까, 미움을 오랜 시간동안 품어 두기에는 당신을 갉아먹다 끝내 잠식하는 날이 올까 봐···. 그것이 걱정되었어요. 과한 오지랖이었을까요. ( 미안해요···. 사과에는 서글픔이 묻어난다. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 21일 오후 3:34</div><a hidden href="https://cosmosenso.site/@2EON/117653038534353503">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>사과할 필요 없어. 나는⋯⋯ 그렇게 나를 갉아먹게 만드는 것들이 필요해. 끝내 잠식 당해 그것이 나를 나로 존재하지 못하게 만들어도 괜찮아. (이럴 때면 미소 대신 미간을 구기게 된다. 하지만 이래서는 나를 조금 더 아끼겠다는 약속을 어기는 게 된다. 긴 숨을 내뱉는다.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 6:37</div><a hidden href="https://cosmosenso.site/@IDEA/117659419040107736">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 잠식당한다면, 그때의 당신은 제가 그토록 바라온 불특정 다수 중 하나로 남을까. 그렇지만 현재의 당신 모습을 잃는 것은, ) 거짓말쟁이···. ( 입꼬리에 힘을 주어 애써 반듯하게 웃는다. ) 나는, ······싫은 것 같아요. 다른 사람들은 붙잡으면서 왜 자신은 그저 그렇게 두시는 건가요. 조금은 아껴보겠다고 했잖아요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 9:02</div><a hidden href="https://cosmosenso.site/@2EON/117659990594236696">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>⋯⋯ 온통 거짓말투성이인 나는 싫어? (이런 것을 묻게 된다. 입술을 깨물고 시선을 허공에 둔다. 잠시간의 정적이 있었다.) 내게 소중한 것들은 붙잡고 싶고, 나는 내게 아직 소중한 존재가 아니라서. 아껴보고 싶지만⋯⋯ 허울뿐인 말이라는 걸 알잖아, 당신도.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 9:41</div><a hidden href="https://cosmosenso.site/@IDEA/117660141449662054">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>밉죠. 당신 참 치사해요. ( 입꼬리가 떨리는 것을 인지하며는 한숨 섞인 웃음을 흘린다. 그렇게 흐트러진다. ) 그렇다면 이데아, 당신은 잡혀 주실 수 있는 사람인가요. 자주는 아니더라도 종종 들여다볼 수 있어요. 오진을 내려도, 진찰을 시도할 수 알고요. 제가 당신을 잡으면 안 될까요. ( 당신은 이미 한 번 싫다고 하였고, 괜히 미움 받고 싶지 않은데. 제가 내어 줄 수 있는 것은 이런 것들 뿐이라서. 미소를 띠고 있지만 그 모습은 꼭 우는 것처럼 보인다. <em>그러니 아주 놓지 말아······.</em> )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 10:38</div><a hidden href="https://cosmosenso.site/@2EON/117660367322772534">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(괜히 손을 뻗어 그 눈가를 쓸어준다. 묻어 나오는 것 없어도 거리를 좁힌다. 나와 당신이 유지하던 것, 어쩌면 그보다도 가까이. 앞머리를 가린 이마를 걷어내고 그 위로 입술을 눌렀다 뗀다. 행위에는 아무런 의미도 없었고, 모순되게도 행위 자체가 열쇠가 되어 약속된다.) 내가 도망간다고 해도, 몇 번이고 나를 찾아줄 거야?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 22일 오후 11:12</div><a hidden href="https://cosmosenso.site/@IDEA/117660500303271093">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 이마 위에 가볍게 얹혔다 떨어지는 감촉. 그 찰나의 온기 탓에 잠시 숨을 참았을까, 멀어진 자리엔 미약한 잔열과 함께 서늘한 허전함이 스며든다. 어쩐지 이 순간이 사무치게 그리워질 것 같은 기분에 허탈히 웃음을 흘린다. ) 또다시 도망치더라도, 몇 번이고 잡혀 주실 기회를 주신다면요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 23일 오후 2:05</div><a hidden href="https://cosmosenso.site/@2EON/117664009758804570">원본</a></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>⋯ 그래. (당신을 미워할 일은 없다. 아주 놓을 일도, 당신이 모르는 곳으로 영영 도망칠 일도 없을 테다.) 그렇게 하자. 또다시 도망치더라도, 몇 번이고 당신에게 잡히겠다고. 그렇게 하자⋯⋯.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 23일 오후 6:30</div><a hidden href="https://cosmosenso.site/@IDEA/117665053963970490">원본</a></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>계속해서 곱씹다가도 희미하게 잊힐 즈음에는 또다시 당신을 찾고··· 그렇게 몇 번이고 붙잡아 들여다 보아 <em>기억</em>을 할게요. 아무래도 우리는 쉽게 끝나지 않을 술래잡기를 하게 되겠네요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 11월 23일 오후 9:55</div><a hidden href="https://cosmosenso.site/@2EON/117665861154431836">원본</a></div>
+</div>
+  <script src="../search.js"></script>
+  <script src="../manifest.js"></script>
+  <script src="../theme.js"></script>
+</body>
+</html>
