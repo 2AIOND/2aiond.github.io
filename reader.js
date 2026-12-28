@@ -135,6 +135,7 @@
     }
 
     function paintNames() {
+      if (brand.pair === "ENTY") brand.pair = DEFAULT_PAIR;
       pair.textContent = brand.pair || DEFAULT_PAIR;
       document.title = brand.pair || DEFAULT_PAIR;
       for (const node of document.querySelectorAll("[data-name]")) {
@@ -148,7 +149,7 @@
     pair.addEventListener("click", () => {
       const input = document.createElement("input");
       input.className = "reader-pair-input";
-      input.value = brand.pair || "ENTY";
+      input.value = brand.pair || DEFAULT_PAIR;
       input.maxLength = 40;
       input.setAttribute("aria-label", "페어명");
 
