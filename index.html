@@ -71,7 +71,28 @@
     #pair-days{position:absolute;bottom:.65rem;left:50%;transform:translateX(-50%);z-index:1;white-space:nowrap;color:var(--text);font:500 12px/1.4 system-ui;letter-spacing:.045em;font-variant-numeric:tabular-nums}
     .reader-banner .reader-banner-image::before{align-content:start;padding-top:1rem}
     @media(max-width:760px){.reader.books .reader-banner{height:6.5rem}}
-  </style>
+  .reader-center{container-type:inline-size}
+.reader-page .reader .reader-banner{height:180px}
+#little-garden{position:absolute;z-index:3;right:12px;bottom:8px;display:flex;align-items:end;isolation:isolate}
+#little-garden button{border:0;cursor:pointer;font:500 11px/16px system-ui;touch-action:manipulation}
+#little-garden .seedling{width:60px;padding:0;background:transparent;color:var(--text);user-select:none}
+#little-garden svg{display:block;width:49px;margin:auto}
+#little-garden .seedling:active svg{transform:translateY(2px)}
+#little-garden .speech{position:absolute;right:0;bottom:calc(100% + 10px);background:white;color:#263642;box-shadow:0 2px 12px #17263b1c;border-radius:13px;padding:8px 13px;font:12px/1.45 system-ui;width:max-content;max-width:min(255px,88vw);min-width:112px;text-align:center;word-break:keep-all}
+#little-garden .speech:after{content:"";position:absolute;top:calc(100% - 1px);right:22px;background:white;width:16px;height:11px;clip-path:polygon(0 0,100% 0,50% 100%)}
+#little-garden [data-side="0"]:after{right:82px}
+#little-garden .progress{display:block;color:#637368;font-size:10px;margin-top:2px}
+#little-garden .pick{background:#47634f;color:white;border-radius:9px;padding:2px 10px;margin-left:5px}
+@container (max-width:610px){
+ .reader-page .reader .reader-banner{height:214px}
+ .reader-banner :is(.reader-pair,.reader-pair-input){margin-bottom:112px}
+ .reader-banner #pair-days{bottom:91px}
+ #little-garden{right:50%;transform:translateX(50%)}
+ #little-garden .speech{right:50%;transform:translateX(50%)}
+ #little-garden .speech:after{right:calc(50% - 38px)}
+ #little-garden [data-side="0"]:after{right:calc(50% + 22px)}
+}
+</style>
 </head>
 <body class="reader-page">
   <div class="reader" id="reader" data-open="false">
@@ -90,6 +111,11 @@
         <button type="button" class="reader-pair" id="reader-pair"
                 aria-label="페어명 수정">2AIOND</button>
         <span id="pair-days" title="2026년 12월 8일부터 · 한국 시간 기준"></span>
+        <div id="little-garden" role="group" aria-label="방울토마토 키우기">
+          <button type="button" class="seedling"></button>
+          <button type="button" class="seedling"></button>
+          <div class="speech" hidden aria-live="polite"><span class="words"></span><button type="button" class="pick" hidden>수확하기</button><small class="progress"></small></div>
+        </div>
       </header>
       <script>
       (() => {
@@ -151,6 +177,102 @@
   <script src="works.js?v=42f7beeb34"></script>
   <script src="reader.js?v=2e79ab11da"></script>
   <script src="theme.js"></script>
+  <script>
+(()=>{
+'use strict';
+const icons=["<svg viewBox=\"0 0 80 90\" aria-hidden=\"true\"><ellipse cx=\"40\" cy=\"86\" rx=\"26\" ry=\"3\" fill=\"#253627\" opacity=\".09\"/><path d=\"M40 62Q34 50 40 47\" stroke=\"#58755c\" fill=\"none\" stroke-width=\"2.5\"/><g transform=\"translate(38 51) rotate(221) scale(0.94)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 49) rotate(-16) scale(1)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#8caa79\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><path d=\"M22 61H58L54 81Q54 85 49 85H31Q26 85 26 81Z\" fill=\"#b87b60\"/><path d=\"M25 65H51L48 83H30Q27 83 27 80Z\" fill=\"#d79d7c\"/><rect x=\"19\" y=\"57\" width=\"42\" height=\"9\" rx=\"3\" fill=\"#dfaa89\"/><path d=\"M24 66H56\" stroke=\"#a66651\"/><path d=\"M40 78Q33 74 36 72Q38 71 40 73Q42 71 44 72Q47 74 40 78\" fill=\"#fff2de\"/></svg>","<svg viewBox=\"0 0 80 90\" aria-hidden=\"true\"><ellipse cx=\"40\" cy=\"86\" rx=\"26\" ry=\"3\" fill=\"#253627\" opacity=\".09\"/><path d=\"M40 62Q34 50 40 29\" stroke=\"#58755c\" fill=\"none\" stroke-width=\"2.5\"/><g transform=\"translate(38 51) rotate(221) scale(0.94)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 49) rotate(-16) scale(1)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#8caa79\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 41) rotate(199) scale(1.17)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#819b73\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 38) rotate(-15) scale(1.13)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 32) rotate(231) scale(0.79)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><path d=\"M22 61H58L54 81Q54 85 49 85H31Q26 85 26 81Z\" fill=\"#b87b60\"/><path d=\"M25 65H51L48 83H30Q27 83 27 80Z\" fill=\"#d79d7c\"/><rect x=\"19\" y=\"57\" width=\"42\" height=\"9\" rx=\"3\" fill=\"#dfaa89\"/><path d=\"M24 66H56\" stroke=\"#a66651\"/><path d=\"M40 78Q33 74 36 72Q38 71 40 73Q42 71 44 72Q47 74 40 78\" fill=\"#fff2de\"/></svg>","<svg viewBox=\"0 0 80 90\" aria-hidden=\"true\"><ellipse cx=\"40\" cy=\"86\" rx=\"26\" ry=\"3\" fill=\"#253627\" opacity=\".09\"/><path d=\"M40 62Q34 50 40 20\" stroke=\"#58755c\" fill=\"none\" stroke-width=\"2.5\"/><g transform=\"translate(38 51) rotate(221) scale(0.94)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 49) rotate(-16) scale(1)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#8caa79\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 41) rotate(199) scale(1.17)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#819b73\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 38) rotate(-15) scale(1.13)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 32) rotate(231) scale(0.79)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(40 25) rotate(-35) scale(0.8)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#86a672\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(40 24) rotate(205) scale(0.71)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#9ab185\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><path d=\"M39 23 Q22 12 17 29M39 29Q60 16 60 35\" stroke=\"#64845b\" stroke-width=\"1.8\" fill=\"none\"/><g transform=\"translate(17 30)\"><ellipse transform=\"rotate(0)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(72)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(144)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(216)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(288)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><circle r=\"2.7\" fill=\"#af7837\"/></g><g transform=\"translate(60 34)\"><ellipse transform=\"rotate(0)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(72)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(144)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(216)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(288)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><circle r=\"2.7\" fill=\"#af7837\"/></g><g transform=\"translate(35 15)\"><ellipse transform=\"rotate(0)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(72)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(144)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(216)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><ellipse transform=\"rotate(288)\" cy=\"-4\" rx=\"2.7\" ry=\"4.6\" fill=\"#edc65d\"/><circle r=\"2.7\" fill=\"#af7837\"/></g><path d=\"M22 61H58L54 81Q54 85 49 85H31Q26 85 26 81Z\" fill=\"#b87b60\"/><path d=\"M25 65H51L48 83H30Q27 83 27 80Z\" fill=\"#d79d7c\"/><rect x=\"19\" y=\"57\" width=\"42\" height=\"9\" rx=\"3\" fill=\"#dfaa89\"/><path d=\"M24 66H56\" stroke=\"#a66651\"/><path d=\"M40 78Q33 74 36 72Q38 71 40 73Q42 71 44 72Q47 74 40 78\" fill=\"#fff2de\"/></svg>","<svg viewBox=\"0 0 80 90\" aria-hidden=\"true\"><ellipse cx=\"40\" cy=\"86\" rx=\"26\" ry=\"3\" fill=\"#253627\" opacity=\".09\"/><path d=\"M40 62Q34 50 40 17\" stroke=\"#58755c\" fill=\"none\" stroke-width=\"2.5\"/><g transform=\"translate(38 51) rotate(221) scale(0.94)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 49) rotate(-16) scale(1)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#8caa79\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 41) rotate(199) scale(1.17)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#819b73\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 38) rotate(-15) scale(1.13)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 32) rotate(231) scale(0.79)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(40 25) rotate(-35) scale(0.8)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#86a672\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(40 24) rotate(205) scale(0.71)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#9ab185\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><path d=\"M39 23 Q22 12 17 29M39 29Q60 16 60 35\" stroke=\"#64845b\" stroke-width=\"1.8\" fill=\"none\"/><g transform=\"translate(17 30)\"><circle r=\"8.3\" fill=\"#a0b974\"/><circle cx=\"-2.7\" cy=\"-2.4\" r=\"1.6\" fill=\"white\" opacity=\".55\"/><path d=\"M-6 -6L-2 -8L0 -11L2 -8L6 -6L1 -7L0 -4L-2 -7Z\" fill=\"#466d49\"/></g><g transform=\"translate(60 34)\"><circle r=\"8.3\" fill=\"#a0b974\"/><circle cx=\"-2.7\" cy=\"-2.4\" r=\"1.6\" fill=\"white\" opacity=\".55\"/><path d=\"M-6 -6L-2 -8L0 -11L2 -8L6 -6L1 -7L0 -4L-2 -7Z\" fill=\"#466d49\"/></g><g transform=\"translate(35 15)\"><circle r=\"8.3\" fill=\"#a0b974\"/><circle cx=\"-2.7\" cy=\"-2.4\" r=\"1.6\" fill=\"white\" opacity=\".55\"/><path d=\"M-6 -6L-2 -8L0 -11L2 -8L6 -6L1 -7L0 -4L-2 -7Z\" fill=\"#466d49\"/></g><path d=\"M22 61H58L54 81Q54 85 49 85H31Q26 85 26 81Z\" fill=\"#b87b60\"/><path d=\"M25 65H51L48 83H30Q27 83 27 80Z\" fill=\"#d79d7c\"/><rect x=\"19\" y=\"57\" width=\"42\" height=\"9\" rx=\"3\" fill=\"#dfaa89\"/><path d=\"M24 66H56\" stroke=\"#a66651\"/><path d=\"M40 78Q33 74 36 72Q38 71 40 73Q42 71 44 72Q47 74 40 78\" fill=\"#fff2de\"/></svg>","<svg viewBox=\"0 0 80 90\" aria-hidden=\"true\"><ellipse cx=\"40\" cy=\"86\" rx=\"26\" ry=\"3\" fill=\"#253627\" opacity=\".09\"/><path d=\"M40 62Q34 50 40 17\" stroke=\"#58755c\" fill=\"none\" stroke-width=\"2.5\"/><g transform=\"translate(38 51) rotate(221) scale(0.94)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 49) rotate(-16) scale(1)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#8caa79\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 41) rotate(199) scale(1.17)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#819b73\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(38 38) rotate(-15) scale(1.13)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(39 32) rotate(231) scale(0.79)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#58755c\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(40 25) rotate(-35) scale(0.8)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#86a672\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><g transform=\"translate(40 24) rotate(205) scale(0.71)\"><path d=\"M0 0Q3 -12 21 -6 Q16 6 0 0\" fill=\"#9ab185\"/><path d=\"M0 0L14 -5\" stroke=\"#f9f6df\" opacity=\".55\"/></g><path d=\"M39 23 Q22 12 17 29M39 29Q60 16 60 35\" stroke=\"#64845b\" stroke-width=\"1.8\" fill=\"none\"/><g transform=\"translate(17 30)\"><circle r=\"8.3\" fill=\"#ce5945\"/><circle cx=\"-2.7\" cy=\"-2.4\" r=\"1.6\" fill=\"white\" opacity=\".55\"/><path d=\"M-6 -6L-2 -8L0 -11L2 -8L6 -6L1 -7L0 -4L-2 -7Z\" fill=\"#466d49\"/></g><g transform=\"translate(60 34)\"><circle r=\"8.3\" fill=\"#ce5945\"/><circle cx=\"-2.7\" cy=\"-2.4\" r=\"1.6\" fill=\"white\" opacity=\".55\"/><path d=\"M-6 -6L-2 -8L0 -11L2 -8L6 -6L1 -7L0 -4L-2 -7Z\" fill=\"#466d49\"/></g><g transform=\"translate(35 15)\"><circle r=\"8.3\" fill=\"#ce5945\"/><circle cx=\"-2.7\" cy=\"-2.4\" r=\"1.6\" fill=\"white\" opacity=\".55\"/><path d=\"M-6 -6L-2 -8L0 -11L2 -8L6 -6L1 -7L0 -4L-2 -7Z\" fill=\"#466d49\"/></g><path d=\"M22 61H58L54 81Q54 85 49 85H31Q26 85 26 81Z\" fill=\"#b87b60\"/><path d=\"M25 65H51L48 83H30Q27 83 27 80Z\" fill=\"#d79d7c\"/><rect x=\"19\" y=\"57\" width=\"42\" height=\"9\" rx=\"3\" fill=\"#dfaa89\"/><path d=\"M24 66H56\" stroke=\"#a66651\"/><path d=\"M40 78Q33 74 36 72Q38 71 40 73Q42 71 44 72Q47 74 40 78\" fill=\"#fff2de\"/></svg>"];
+const pairs=[
+['11.09 · 원문 발췌','이온 토끼.','이온 퉤? 까지 알아들었어요.'],
+['11.11 · 원문 발췌','잉.','잉 어때요? 부를 때마다 애교 부려주시는 것 같고 좋을 것 같은데.',1],
+['11.09 · 원문 발췌','내 입도 그렇게 생겼으니까.','솜데아 입이 고양이 입 같아요.',1],
+['11.15 · 원문 발췌','내가 당신 자식이냐.','곧 굶어 죽어도 이데아만 배부르시다면 행복할 것 같아요.',1],
+['12.08 · 원문 발췌','어서 와.','다녀왔어요, 이데아.',1],
+['11.15 · 원문 발췌','잘 자, 이오.','잘 자요, 이데아. 악몽 꾸지 말고요.',1],
+['12.06 · 원문 발췌','응. 기다렸어. 아주 오래⋯⋯.','기다려 주셨어요?',1]
+];
+const harvest=['보내준 대사 · 수확','이제 수확해도 되겠다. 나한테 먹히는 건 아깝지 않아?','이오마토는 꼭 내가 먹을 거야.'];
+
+const names=['방토데아','이오마토'],key='2aiond-garden-v1',day=86400000;
+const today=()=>Math.floor((Date.now()+32400000)/day);
+const root=document.getElementById('little-garden');
+const pots=root.querySelectorAll('.seedling'),bubble=root.querySelector('.speech');
+const words=root.querySelector('.words'),pick=root.querySelector('.pick'),status=root.querySelector('.progress');
+let state={start:today(),water:0,total:0},pending=null,idx=0,timer;
+function read(){
+ try{
+  const v=JSON.parse(localStorage.getItem(key));
+  if(v&&[v.start,v.water,v.total].every(Number.isSafeInteger))state=v;
+ }catch{}
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+const empty=icons[0].replace(/<path d="M40 62.*?(?=<path d="M22 61)/,'');
+function stage(){
+ const date=today();
+ if(state.start>date)return -1;
+ const age=date-state.start+1+Math.floor(state.water/10);
+ return Math.min(4,Math.floor((age-1)/7));
+}
+function render(){
+ const n=stage();
+ const progress=n<0?'내일 새싹이 돋아요':n===4?'수확 가능':'물 주기 '+(state.water%10)+'/10';
+ status.textContent=progress+' · 수확 '+state.total+'개';
+ pots.forEach((p,i)=>{
+  if(p.dataset.stage!==String(n)){
+   p.innerHTML=(n<0?empty:icons[n])+names[i];
+   p.dataset.stage=n;
+  }
+  p.title=names[i]+' · '+status.textContent;
+ });
+ if(n!==4)pick.hidden=true;
+}
+function say(i,line,ready=false){
+ clearTimeout(timer);
+ bubble.dataset.side=String(i);
+ words.textContent=line;
+ pick.hidden=!ready;
+ bubble.hidden=false;
+ timer=setTimeout(()=>bubble.hidden=true,ready?12000:4500);
+}
+function pair(p){const i=p[3]||0;say(i,p[i+1]);pending=p[2]?p:null}
+function reply(){const i=1-(pending[3]||0);say(i,pending[i+1]);pending=null}
+const morning=['',null,'좋은 아침이에요.',1];
+function period(){
+ const h=new Date(Date.now()+32400000).getUTCHours();
+ return h>=6&&h<12?'morning':h>=12&&h<22?'day':'night';
+}
+let last='',previous=-1;
+function talk(){
+ const t=period();
+ if(t!==last){pending=null;idx=0;last=t}
+ if(pending)return reply();
+ if(t==='morning')return pair([morning,pairs[4],pairs[6]][idx++%3]);
+ if(t==='night')return pair([pairs[5],pairs[4]][idx++%2]);
+ const n=previous<0?Math.floor(Math.random()*4):(previous+1+Math.floor(Math.random()*3))%4;
+ previous=n;pair(pairs[n])
+}
+
+function tap(){
+ read();
+ if(stage()<0){render();say(0,'내일 새싹이 돋아요.');return}
+ if(stage()<4){state.water++;save()}
+ render();
+ if(stage()===4){pending=null;say(0,harvest[1],true)}else talk()
+}
+pots.forEach(p=>p.addEventListener('click',tap));
+pick.addEventListener('click',()=>{
+ read();
+ if(stage()!==4){render();return}
+ state={start:today()+1,water:0,total:state.total+2};
+ save();render();say(0,harvest[2]);
+});
+function sync(){read();render()}
+window.addEventListener('storage',sync);
+window.addEventListener('pageshow',sync);
+document.addEventListener('visibilitychange',sync);
+function rollover(){sync();setTimeout(rollover,day-(Date.now()+32400000)%day+100)}
+rollover();save();say(0,'어서 와.');
+})();
+</script>
 </body>
 </html>
 
