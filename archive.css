@@ -1,0 +1,31 @@
+.archive-tabs,.tools,.folio nav{display:flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap;padding:.4rem;border-bottom:1px solid var(--border)}
+.reader :is(.archive-tabs,.tools,.folio) :is(button,a){color:inherit;background:none;border:0;font:inherit;cursor:pointer;padding:.45rem .65rem;text-decoration:none;border-radius:6px}
+.reader :is(.archive-tabs,.tools,.folio) :is(button,a):hover,.reader .folio button[aria-current=true],.reader .archive-tabs button[aria-pressed=true]{background:color-mix(in srgb,currentColor 9%,transparent)}
+.reader .archive-tabs button{font:bold 12px system-ui;letter-spacing:.16em;padding:.65rem 1.3rem}
+.tools,.folio nav,.folio aside{font:13px system-ui}
+.tools button:disabled,.folio button:disabled{opacity:.35}
+.reader.books{display:block;height:100dvh}
+.books .reader-center{height:100%}
+.books :is(.reader-side,.reader-thread,.reader-search-slot,.tools),.reader.books[data-open=true] .reader-thread,.reader:not(.books) .folio{display:none}
+.folio{display:grid;grid-template-columns:15rem minmax(0,1fr);min-height:0;flex:1;max-width:1080px;width:100%;margin:auto;color:var(--text)}
+.folio aside{padding:2rem 1rem;border-right:1px solid var(--border);overflow:auto}
+.reader .folio aside button{display:block;width:100%;text-align:left;padding:1rem}
+.folio small{display:block;margin-top:.6rem;opacity:.75}
+.folio article{overflow:auto;scrollbar-gutter:stable;padding:0 clamp(16px,5vw,70px) 4rem;overflow-wrap:anywhere}
+.folio h1{font:normal 1.65rem serif;margin:2rem 0 .6rem}
+.folio nav{justify-content:flex-start;margin:1rem 0}
+.folio p{font:var(--size,17px)/2.05 "Noto Serif KR",Batang,serif;white-space:pre-wrap;word-break:keep-all}
+.folio img{width:100%;display:block}
+.reader .folio .drawing{width:100%;padding:0;cursor:zoom-in;display:block}
+#zoom{padding:0;border:none;max-width:98vw;max-height:95dvh;cursor:zoom-out}
+#zoom::backdrop{background:#10121bcc}
+#zoom img{display:block;max-width:98vw;max-height:94dvh}
+@media(max-width:760px){
+.folio{display:flex;flex-direction:column}
+.folio aside{display:flex;overflow-x:auto;padding:.3rem;flex:none;border-bottom:1px solid var(--border)}
+.reader .folio aside button{white-space:nowrap;padding:.7rem;font-size:12px}
+.folio aside small{font-size:10px}
+.books .reader-banner{height:5rem}
+.folio article{flex:1}
+.tools{gap:0;font-size:12px}
+}
