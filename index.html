@@ -92,6 +92,37 @@
  #little-garden .speech:after{right:calc(50% - 38px)}
  #little-garden [data-side="0"]:after{right:calc(50% + 22px)}
 }
+ 
+.reader-center{position:relative}
+#cd-dock{position:absolute;bottom:5px;left:16px;z-index:4;display:grid;justify-items:center;width:106px}
+#cd-dock button,#cd-panel button{background:transparent;color:inherit;border:0;cursor:pointer;font:inherit}
+#cd-dock #disc{padding:0;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#566471 0 7%,#eff1f4 8% 12%,#98a4af 13% 15%,transparent 16% 64%,#edeeee 66%,#a2a9b0 69%),repeating-radial-gradient(#ffffff38 0 1px,transparent 1px 2px),conic-gradient(#9daab6,#fff 12%,#c1dfdb 19%,#a2a7bb 31%,#f6eef9 42%,#9fa6ac 51%,#fff 65%,#e2d5ca 73%,#adbcc9 85%,#9daab6);box-shadow:0 2px 5px #21323c30,inset 0 0 0 1px #55606b40;animation:cd-turn 9s linear infinite paused}
+#disc:after{content:"2A";font:700 7px system-ui;display:block;transform:translateY(-14px);color:#485563}
+#cd-dock[data-playing=true] #disc{animation-play-state:running}
+@keyframes cd-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#cd-dock #disc{animation:none}}
+#cd-dock #cd-name{font:500 11px/20px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:106px;padding:0 4px}
+#cd-panel{position:absolute;left:12px;top:178px;z-index:45;width:min(300px,calc(100% - 24px));max-height:55dvh;overflow:auto;padding:17px;background:var(--bg-card,#fff);color:var(--text);border:1px solid var(--border);border-radius:15px;box-shadow:0 10px 32px #1f273522;font:13px/1.6 system-ui}
+#cd-panel[hidden]{display:none}
+#cd-panel strong{font-size:10px;letter-spacing:.18em}
+#cd-panel #cd-close{float:right;font-size:19px;line-height:1}
+#cd-title{margin:12px 0 0;overflow-wrap:anywhere;font-weight:600}
+#cd-panel small{display:block;opacity:.8}
+#cd-panel div{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+#cd-panel div button{font-size:16px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%}
+#cd-panel #cd-play{background:#354153;color:white}
+#cd-panel button:disabled{opacity:.35;cursor:default}
+#cd-panel label{display:flex;gap:10px;align-items:center}
+#cd-panel input[type=range]{min-width:0;flex:1;accent-color:#536375}
+#cd-panel footer{display:flex;justify-content:space-between;margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+#cd-panel footer button,#cd-panel a{padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+@container(max-width:610px){
+ #cd-dock{left:calc(50% - 119px);width:92px}
+ #cd-dock #cd-name{max-width:92px}
+ #little-garden{right:calc(50% - 48px)}
+ #little-garden .speech{max-width:min(255px,calc(100cqw - 106px))}
+ #cd-panel{top:210px}
+}
 </style>
 </head>
 <body class="reader-page">
@@ -116,7 +147,22 @@
           <button type="button" class="seedling"></button>
           <div class="speech" hidden aria-live="polite"><span class="words"></span><button type="button" class="pick" hidden>수확하기</button><small class="progress"></small></div>
         </div>
+        <div id="cd-dock" role="group" aria-label="오디오 플레이어">
+          <button type="button" id="disc" aria-label="CD 플레이어 열기"></button>
+          <button type="button" id="cd-name" aria-controls="cd-panel" aria-expanded="false">♫ PLAYLIST</button>
+        </div>
       </header>
+      <section id="cd-panel" aria-label="CD 플레이어" hidden>
+        <button id="cd-close" aria-label="닫기">×</button>
+        <strong>2AIOND　/　PLAYLIST</strong>
+        <p id="cd-title" aria-live="polite">이 기기에서 음악을 골라 주세요.</p>
+        <small id="cd-status">여러 곡을 한 번에 선택할 수 있어요.</small>
+        <div><button id="cd-prev" aria-label="이전 곡" disabled>◀Ⅰ</button><button id="cd-play" aria-label="재생" disabled>▶</button><button id="cd-next" aria-label="다음 곡" disabled>Ⅰ▶</button></div>
+        <label>음량 <input type="range" id="cd-volume" min="0" max="100" value="60"></label>
+        <footer><button id="cd-add">음원 선택</button><a href="https://www.youtube.com/playlist?list=PLOeSdDgO02iI" target="_blank" rel="noopener noreferrer">YouTube 목록 ↗</a></footer>
+        <input id="cd-files" type="file" accept="audio/*" multiple hidden>
+        <audio id="cd-audio" preload="metadata"></audio>
+      </section>
       <script>
       (() => {
         const counter = document.getElementById("pair-days");
@@ -271,6 +317,75 @@ window.addEventListener('pageshow',sync);
 document.addEventListener('visibilitychange',sync);
 function rollover(){sync();setTimeout(rollover,day-(Date.now()+32400000)%day+100)}
 rollover();save();say(0,'어서 와.');
+})();
+</script>
+<script>
+(()=>{
+  const get=id=>document.getElementById('cd-'+id);
+  const audio=get('audio'),panel=get('panel'),disc=document.getElementById('disc');
+  const files=get('files'),label=get('name'),play=get('play'),status=get('status');
+  let tracks=[],at=0,url='',generation=0;
+  function show(open){
+    panel.hidden=!open;
+    label.setAttribute('aria-expanded',String(open));
+  }
+  function paint(playing){
+    get('dock').dataset.playing=String(playing);
+    const title=playing?'일시정지':'재생';
+    disc.setAttribute('aria-label',tracks.length?title:'CD 플레이어 열기');
+    play.setAttribute('aria-label',title);
+    play.textContent=playing?'Ⅱ':'▶';
+  }
+  function fail(){
+    paint(false);
+    status.textContent='곡을 재생할 수 없어요. 다른 곡을 선택해 주세요.';
+    show(true);
+  }
+  function start(){
+    const current=generation;
+    audio.play().catch(e=>{if(current===generation&&e.name!=='AbortError')fail()});
+  }
+  function select(index){
+    if(!tracks.length)return;
+    generation++;
+    audio.pause();
+    if(url)URL.revokeObjectURL(url);
+    at=(index+tracks.length)%tracks.length;
+    const track=tracks[at];
+    url=URL.createObjectURL(track);
+    audio.src=url;
+    get('title').textContent=label.title=label.textContent=track.name.replace(/\.[^.]+$/,'');
+    status.textContent=(at+1)+' / '+tracks.length;
+    start();
+  }
+  function toggle(){
+    if(!tracks.length){show(true);return}
+    if(audio.paused)start();else audio.pause();
+  }
+  disc.onclick=play.onclick=toggle;
+  label.onclick=()=>show(panel.hidden);
+  get('close').onclick=()=>{show(false);label.focus()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+  document.addEventListener('click',e=>{
+    if(!panel.contains(e.target)&&!get('dock').contains(e.target))show(false);
+  });
+  get('prev').onclick=()=>select(at-1);
+  get('next').onclick=()=>select(at+1);
+  get('add').onclick=()=>files.click();
+  files.onchange=()=>{
+    if(!files.files.length)return;
+    tracks=Array.from(files.files);
+    files.value='';
+    play.disabled=false;
+    get('prev').disabled=get('next').disabled=tracks.length<2;
+    select(0);
+  };
+  get('volume').oninput=()=>{audio.volume=Number(get('volume').value)/100};
+  get('volume').oninput();
+  audio.onplaying=()=>paint(true);
+  audio.onpause=()=>paint(false);
+  audio.onended=()=>{if(at+1<tracks.length)select(at+1);else paint(false)};
+  audio.onerror=fail;
 })();
 </script>
 </body>
