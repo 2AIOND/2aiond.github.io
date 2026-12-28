@@ -181,6 +181,11 @@
     const prefs = readJson("archive-v1");
     const save = () => writeJson("archive-v1",prefs);
     const works = window.archiveWorks;
+    const music = new Map([
+      ["1jdb_GrBUADw6MIk2frDsQiNpq8JVWvRxv8y3_ZhC8ME", "https://youtu.be/qNCkTfuyjU8?si=5IUyP-AlGeL91BiS"],
+      ["12eAy1FjsgT1a7HeKGEKQIg0O3ZMQ3aYvqSrZDHrLrn8", "https://youtu.be/T2cJRHoHEog?si=FzdSBpuHaEsbBNla"],
+      ["1h3JdTtM8vGHR7H2fvCBCR4rEN5Bkr3BWO9HC6iQq7Uo", "https://youtu.be/gi8PIyKQRxY?si=Y-RRjG6sw6dxlVfq"],
+    ]);
     const star = $("#star");
     const order = $("#order");
     const article = $(".folio article");
@@ -225,12 +230,36 @@
         link.rel="noopener noreferrer";
         link.textContent="원문 보기 ↗";
         article.querySelector("nav").append(link);
+        if(music.has(w.id)){
+          const bgm=document.createElement("a");
+          bgm.href=music.get(w.id);
+          bgm.target="_blank";
+          bgm.rel="noopener noreferrer";
+          bgm.setAttribute("aria-label",w.title+" 배경음악 YouTube에서 듣기 (새 탭)");
+          const row=document.createElement("div");
+          row.style.cssText="margin:1rem 0;font:14px system-ui;overflow-wrap:anywhere";
+          bgm.style.cssText="display:inline-block;padding:.7rem 1rem;background:color-mix(in srgb,currentColor 7%,transparent)";
+          const name="배경음악 듣기";
+          bgm.textContent="♫ "+name+" · YouTube ↗";
+          row.append(bgm);
+          article.querySelector("nav").after(row);
+        }
         action("가 −",()=>resize(-1));
         action("가 +",()=>resize(1));
         if(!i) action("답장 보기 ↓",()=>article.querySelector("h2").scrollIntoView());
         for(const line of w.paragraphs){
           const p=document.createElement("p");
           p.textContent=line;
+          if(line==="Call You Mine" && music.has(w.id)){
+            const song=document.createElement("a");
+            song.href=music.get(w.id);
+            song.target="_blank";
+            song.rel="noopener noreferrer";
+            song.style.cssText="padding:0;text-decoration:underline";
+            song.textContent=line;
+            p.textContent="";
+            p.append(song);
+          }
           article.append(p);
         }
       }
