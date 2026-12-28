@@ -210,6 +210,7 @@
     function showWork(i){
       mode(true);
       const w = works[i];
+      article.querySelector("audio")?.pause?.();
       prefs.work = i;
       resize(0);
       history.replaceState(null,"","#work="+(i+1));
@@ -239,8 +240,16 @@
           const row=document.createElement("div");
           row.style.cssText="margin:1rem 0;font:14px system-ui;overflow-wrap:anywhere";
           bgm.style.cssText="display:inline-block;padding:.7rem 1rem;background:color-mix(in srgb,currentColor 7%,transparent)";
-          const name="배경음악 듣기";
-          bgm.textContent="♫ "+name+" · YouTube ↗";
+          bgm.textContent="♫ 배경음악 듣기 ↗";
+          if(w.audio){
+            const player=document.createElement("audio");
+            player.controls=true;
+            player.preload="none";
+            player.src=w.audio;
+            player.style.cssText="display:block;width:100%;max-width:420px;margin-bottom:8px";
+            player.setAttribute("aria-label","배경음악");
+            row.append(player);
+          }
           row.append(bgm);
           article.querySelector("nav").after(row);
         }
@@ -248,18 +257,9 @@
         action("가 +",()=>resize(1));
         if(!i) action("답장 보기 ↓",()=>article.querySelector("h2").scrollIntoView());
         for(const line of w.paragraphs){
+          if(w.id==="1h3JdTtM8vGHR7H2fvCBCR4rEN5Bkr3BWO9HC6iQq7Uo" && line===w.paragraphs[0] && line.trim()==="Call You Mine") continue;
           const p=document.createElement("p");
           p.textContent=line;
-          if(line==="Call You Mine" && music.has(w.id)){
-            const song=document.createElement("a");
-            song.href=music.get(w.id);
-            song.target="_blank";
-            song.rel="noopener noreferrer";
-            song.style.cssText="padding:0;text-decoration:underline";
-            song.textContent=line;
-            p.textContent="";
-            p.append(song);
-          }
           article.append(p);
         }
       }
@@ -293,6 +293,7 @@
     article.onscroll=()=>{prefs["work"+prefs.work]=article.scrollTop;save()};
     $("#books").onclick=()=>showWork(prefs.work||0);
     $("#threads").onclick=()=>{
+      article.querySelector("audio")?.pause?.();
       mode(false);
       history.replaceState(null,"",openFile?"#log="+encodeURIComponent(openFile):location.pathname);
     };
