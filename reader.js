@@ -177,11 +177,121 @@
 
     const byFile = new Map(MANIFEST.logs.map(log => [log.file, log]));
 
+    const $ = selector => document.querySelector(selector);
+    const prefs = readJson("archive-v1");
+    const save = () => writeJson("archive-v1",prefs);
+    const works = window.archiveWorks;
+    const star = $("#star");
+    const order = $("#order");
+    const article = $(".folio article");
+    const zoom = $("#zoom");
+    const buttons = works.map((work,i)=>{
+      const b = document.createElement("button");
+      b.innerHTML = "0"+(i+1)+"　"+escapeHtml(work.title)+"<small>"+work.author+" · "+(work.date||"그림 2장")+"</small>";
+      b.onclick = ()=>showWork(i);
+      $(".folio aside").append(b);
+      return b;
+    });
+    function mode(books){
+      reader.classList.toggle("books",books);
+      $("#books").setAttribute("aria-pressed",books);
+      $("#threads").setAttribute("aria-pressed",!books);
+    }
+    function resize(delta){
+      prefs.size = Math.max(14,Math.min(25,(prefs.size||17)+delta));
+      article.style.setProperty("--size",prefs.size+"px");
+      save();
+    }
+    function showWork(i){
+      mode(true);
+      const w = works[i];
+      prefs.work = i;
+      resize(0);
+      history.replaceState(null,"","#work="+(i+1));
+      buttons.forEach((b,n)=>b.setAttribute("aria-current",n===i));
+      buttons[i].scrollIntoView({block:"nearest",inline:"nearest"});
+      article.innerHTML = '<h1>'+escapeHtml(w.title)+'</h1><small>'+w.author+(w.date?'　·　'+w.date:'　·　그림 2장')+'</small><nav></nav>';
+      function action(label,fn,disabled=false){
+        const b=document.createElement("button");
+        b.textContent=label;
+        b.onclick=fn;
+        b.disabled=disabled;
+        article.querySelector("nav:last-child").append(b);
+      }
+      if(w.id){
+        const link=document.createElement("a");
+        link.href="https://docs.google.com/document/d/"+w.id+"/edit?tab=t.0";
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.textContent="원문 보기 ↗";
+        article.querySelector("nav").append(link);
+        action("가 −",()=>resize(-1));
+        action("가 +",()=>resize(1));
+        if(!i) action("답장 보기 ↓",()=>article.querySelector("h2").scrollIntoView());
+        for(const line of w.paragraphs){
+          const p=document.createElement("p");
+          p.textContent=line;
+          article.append(p);
+        }
+      }
+      if(i<2){
+        if(!i){
+          const heading=document.createElement("h2");
+          heading.textContent="02　도망에 대한 답장 · 이온 · 2026.11.29";
+          heading.style.cssText="margin:4rem 0 1rem;font:16px serif";
+          article.append(heading);
+        }
+        works[1].images.forEach((src,n)=>{
+          const b=document.createElement("button");
+          b.className="drawing";
+          const img=new Image();
+          img.alt=n?"12월, 눈물을 흘리는 이온":"11월의 달력과 이온";
+          img.src=src;
+          img.width=1200;
+          img.style.height="auto";
+          img.style.aspectRatio="12/7";
+          b.append(img);
+          b.onclick=()=>{zoom.replaceChildren(img.cloneNode());zoom.showModal()};
+          article.append(b);
+        });
+      }
+      article.append(document.createElement("nav"));
+      action("← 이전 로그",()=>showWork(i-1),!i);
+      action("다음 로그 →",()=>showWork(i+1),i===works.length-1);
+      article.scrollTop=prefs["work"+i]||0;
+    }
+    zoom.onclick=()=>zoom.close();
+    article.onscroll=()=>{prefs["work"+prefs.work]=article.scrollTop;save()};
+    $("#books").onclick=()=>showWork(prefs.work||0);
+    $("#threads").onclick=()=>{
+      mode(false);
+      history.replaceState(null,"",openFile?"#log="+encodeURIComponent(openFile):location.pathname);
+    };
+    order.onclick=()=>{prefs.desc=!prefs.desc;save();paintLists()};
+    star.onclick=()=>{if(openFile){prefs[openFile]=!prefs[openFile];save();paintLists()}};
+    const files=[...byFile.keys()];
+    $("#prev").onclick=()=>open(files[files.indexOf(openFile)-1]);
+    $("#next").onclick=()=>open(files[files.indexOf(openFile)+1]);
+    $("#share").onclick=async function(){
+      const url=location.href.split("#")[0]+"#log="+encodeURIComponent(openFile);
+      try{await navigator.clipboard.writeText(url);this.textContent="복사됨";setTimeout(()=>this.textContent="링크 복사",1400)}
+      catch{prompt("링크 복사",url)}
+    };
+    frame.addEventListener("load",()=>{
+      const win=frame.contentWindow;
+      const file=openFile;
+      if(!file||!win.location.pathname.endsWith(file)) return;
+      if(!win.location.search) win.scrollTo(0,prefs["pos:"+file]||0);
+      win.addEventListener("scroll",()=>{prefs["pos:"+file]=win.scrollY;save()});
+    });
+
     function paintLists() {
       for (const box of document.querySelectorAll("[data-list]")) {
         const character = box.dataset.list;
         const mine = MANIFEST.logs.filter(log => log.character === character);
 
+        if(prefs.desc) mine.reverse();
+        order.textContent=prefs.desc?"최신순 ↓":"오래된순 ↑";
         if (!mine.length) {
           box.innerHTML =
             `<p class="reader-none">${escapeHtml(nameOf(character))}이(가) 시작한 대화가 없습니다.</p>`;
@@ -204,7 +314,7 @@
                     title="${escapeHtml(log.label)} · 메시지 ${log.count}개 · 프로필 ${escapeHtml(gens)}"
                     aria-current="false">
               <span class="reader-avatar" style="background-image:url('${escapeHtml(log.avatar)}')"></span>
-              <span class="reader-line">${escapeHtml(log.text)}</span>
+              <span class="reader-line">${prefs[log.file]?"★ ":""}${escapeHtml(log.text)}</span>
               <span class="reader-when">${escapeHtml(log.label)} ${escapeHtml(clockOf(log.stamp))}</span>
               <span class="reader-badge">${log.count.toLocaleString("ko-KR")}</span>
             </button>
@@ -218,6 +328,10 @@
     let openFile = null;
 
     function markCurrent() {
+      star.textContent=prefs[openFile]?"★ 즐겨찾기":"☆ 즐겨찾기";
+      star.disabled=$("#share").disabled=!openFile;
+      $("#prev").disabled=files.indexOf(openFile)<=0;
+      $("#next").disabled=!openFile||openFile===files.at(-1);
       for (const item of document.querySelectorAll(".reader-item")) {
         item.setAttribute("aria-current", String(item.dataset.file === openFile));
       }
@@ -291,6 +405,8 @@
     paintImages();
     paintLists();
 
+    const work=location.hash.match(/^#work=([1-4])$/);
+    if(work) showWork(Number(work[1])-1);
     const wanted = (location.hash.match(/log=([^&]+)/) || [])[1];
     if (wanted) open(decodeURIComponent(wanted), { push: false });
 
@@ -299,3 +415,4 @@
     }
   }
 })();
+
