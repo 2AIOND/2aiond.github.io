@@ -222,6 +222,11 @@
         target.append(b);
       }
       if(w.id){
+        for(const line of w.paragraphs){
+          const p=document.createElement("p");
+          p.textContent=line;
+          article.append(p);
+        }
         const link=document.createElement("a");
         link.href="https://docs.google.com/document/d/"+w.id+"/edit?tab=t.0";
         link.target="_blank";
@@ -253,11 +258,6 @@
         action(toolbar,"가 −",()=>resize(-1));
         action(toolbar,"가 +",()=>resize(1));
         if(!i) action(toolbar,"답장 보기 ↓",()=>article.querySelector("h2").scrollIntoView());
-        for(const line of w.paragraphs){
-          const p=document.createElement("p");
-          p.textContent=line;
-          article.append(p);
-        }
       }
       if(i<2){
         if(!i){
