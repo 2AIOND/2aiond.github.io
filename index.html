@@ -66,6 +66,12 @@
   </script>
   <link rel="stylesheet" href="style/ttobot.css">
 <link rel="stylesheet" href="archive.css">
+  <style>
+    .reader-banner :is(.reader-pair,.reader-pair-input){margin-bottom:2rem}
+    #pair-days{position:absolute;bottom:.65rem;left:50%;transform:translateX(-50%);z-index:1;white-space:nowrap;color:var(--text);font:500 12px/1.4 system-ui;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+    .reader-banner .reader-banner-image::before{align-content:start;padding-top:1rem}
+    @media(max-width:760px){.reader.books .reader-banner{height:6.5rem}}
+  </style>
 </head>
 <body class="reader-page">
   <div class="reader" id="reader" data-open="false">
@@ -83,7 +89,26 @@
                 aria-label="헤더 이미지 바꾸기"></button>
         <button type="button" class="reader-pair" id="reader-pair"
                 aria-label="페어명 수정">ENTY</button>
+        <span id="pair-days" title="2026년 12월 8일부터 · 한국 시간 기준"></span>
       </header>
+      <script>
+      (() => {
+        const counter = document.getElementById("pair-days");
+        const day = 86400000;
+        const start = Date.parse("2026-12-08T00:00:00+09:00");
+        let timer;
+        function refresh() {
+          clearTimeout(timer);
+          const elapsed = Date.now() - start;
+          const days = Math.floor(elapsed / day) + 1;
+          counter.textContent = days > 0 ? "♡ 함께한 지 " + days.toLocaleString("ko-KR") + "일째" : "♡ 2026.12.08";
+          timer = setTimeout(refresh, day - (elapsed % day) + 50);
+        }
+        refresh();
+        document.addEventListener("visibilitychange", refresh);
+        window.addEventListener("pageshow", refresh);
+      })();
+      </script>
 
       <nav class="archive-tabs"><button id="threads" aria-pressed="true">THREAD</button><button id="books" aria-pressed="false">LOG</button></nav>
       <section class="folio"><aside aria-label="로그 목록"></aside><article></article></section>
