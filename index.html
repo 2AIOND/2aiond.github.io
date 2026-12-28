@@ -99,9 +99,16 @@
         let timer;
         function refresh() {
           clearTimeout(timer);
-          const elapsed = Date.now() - start;
+          const now = Date.now();
+          const elapsed = now - start;
+          const korea = new Date(now + 9 * 3600000);
+          const year = korea.getUTCFullYear();
+          const today = Date.UTC(year, korea.getUTCMonth(), korea.getUTCDate());
+          const birthday = Date.UTC(year + (today > Date.UTC(year, 11, 6) ? 1 : 0), 11, 6);
+          const remaining = (birthday - today) / day;
           const days = Math.floor(elapsed / day) + 1;
           counter.textContent = days > 0 ? "♡ 함께한 지 " + days.toLocaleString("ko-KR") + "일째" : "♡ 2026.12.08";
+          counter.textContent += remaining === 0 ? "　·　오늘은 생일!" : "　·　생일까지 " + remaining + "일";
           timer = setTimeout(refresh, day - (elapsed % day) + 50);
         }
         refresh();
