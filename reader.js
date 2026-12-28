@@ -212,12 +212,14 @@
       buttons.forEach((b,n)=>b.setAttribute("aria-current",n===i));
       buttons[i].scrollIntoView({block:"nearest",inline:"nearest"});
       article.innerHTML = '<h1>'+escapeHtml(w.title)+'</h1><small>'+w.author+(w.date?'　·　'+w.date:'　·　그림 2장')+'</small><nav></nav>';
-      function action(label,fn,disabled=false){
+      const toolbar=article.querySelector("nav");
+      const footer=document.createElement("nav");
+      function action(target,label,fn,disabled=false){
         const b=document.createElement("button");
         b.textContent=label;
         b.onclick=fn;
         b.disabled=disabled;
-        article.querySelector("nav:last-child").append(b);
+        target.append(b);
       }
       if(w.id){
         const link=document.createElement("a");
@@ -225,7 +227,7 @@
         link.target="_blank";
         link.rel="noopener noreferrer";
         link.textContent="원문 보기 ↗";
-        article.querySelector("nav").append(link);
+        toolbar.append(link);
         if(w.music){
           const bgm=document.createElement("a");
           bgm.href=w.music;
@@ -246,11 +248,11 @@
             row.append(player);
           }
           row.append(bgm);
-          article.querySelector("nav").after(row);
+          toolbar.after(row);
         }
-        action("가 −",()=>resize(-1));
-        action("가 +",()=>resize(1));
-        if(!i) action("답장 보기 ↓",()=>article.querySelector("h2").scrollIntoView());
+        action(toolbar,"가 −",()=>resize(-1));
+        action(toolbar,"가 +",()=>resize(1));
+        if(!i) action(toolbar,"답장 보기 ↓",()=>article.querySelector("h2").scrollIntoView());
         for(const line of w.paragraphs){
           const p=document.createElement("p");
           p.textContent=line;
@@ -278,9 +280,9 @@
           article.append(b);
         });
       }
-      article.append(document.createElement("nav"));
-      action("← 이전 로그",()=>showWork(i-1),!i);
-      action("다음 로그 →",()=>showWork(i+1),i===works.length-1);
+      article.append(footer);
+      action(footer,"← 이전 로그",()=>showWork(i-1),!i);
+      action(footer,"다음 로그 →",()=>showWork(i+1),i===works.length-1);
       article.scrollTop=prefs["work"+i]||0;
     }
     zoom.onclick=()=>zoom.close();
