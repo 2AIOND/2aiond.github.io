@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko" data-gen-char1="1" data-gen-char2="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20261208</title>
+  <script id="enty-theme-boot">
+    (function () {
+      var root = document.documentElement;
+      function readable(hex) {
+        var f = function (i) {
+          var v = parseInt(hex.substr(i, 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        var L = 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5);
+        return 1.05 / (L + 0.05) >= (L + 0.05) / 0.0567 ? "#ffffff" : "#0d141d";
+      }
+      try {
+        var hash = (location.hash.match(/theme=([^&]+)/) || [])[1];
+        var raw = hash
+          ? atob(decodeURIComponent(hash))
+          : localStorage.getItem("enty-theme") || "{}";
+        var state = JSON.parse(raw) || {};
+        var mode = "light";
+        if (mode === "auto") {
+          mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.setAttribute("data-theme", mode);
+        var custom = (state.custom || {})[mode] || {};
+        for (var key in custom) {
+          if (!/^#[0-9a-f]{6}$/i.test(custom[key])) continue;
+          root.style.setProperty("--accent-" + key, custom[key]);
+          if (key === "char1" || key === "char2") {
+            root.style.setProperty("--on-" + key, readable(custom[key]));
+          }
+        }
+      } catch (e) {
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem("enty-avatars") || "{}");
+        var rules = "";
+        var accounts = {"char1":"@2EON","char2":"@IDEA"};
+        for (var name in accounts) {
+          var gen = root.getAttribute("data-gen-" + name);
+          var url = gen && saved[name + ":" + gen];
+          if (!url || url.slice(0, 11) !== "data:image/") continue;
+          var at = '.ttobot-status[data-account="' + accounts[name] + '"] .ttobot-avatar';
+          rules += at + '{background-image:url("' + url + '");background-size:cover;background-position:center}';
+          rules += at + " img{visibility:hidden}";
+        }
+        if (rules) {
+          var style = document.createElement("style");
+          style.id = "enty-avatar-style";
+          style.textContent = rules;
+          document.head.appendChild(style);
+        }
+      } catch (e) {
+      }
+      try {
+        if (window.self !== window.top) root.classList.add("in-pane");
+      } catch (e) {
+        root.classList.add("in-pane");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style/ttobot.css">
+</head>
+<body>
+<div class="ttobot-log">
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>생각해 봤는데, 같이 살면 좋겠다 싶어서. 당신은 돌아올 곳이 생기고 나는 그곳에 있으면 되니까. 생일 선물로 빈집을 주는 건 좀 그럴까.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>이데아께서 내어 주시는 건 언제나 기쁘지만 이번은 꽤 놀랍네요. ( 짧게 웃었나. ) 앞으로는 어디로도 갈 마음이 없으니 기다리지 않으셔도 될 텐데⋯⋯ 그래도 만에 하나 돌아오거든, 어서 오라고 맞아 주실 건가요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 4:01</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그렇게 말하면 또 기대하게 돼. 그러니까 떠나고 싶을 때 떠날 수 있도록 하는 게 좋아. (짧은 웃음소리. 손 찾아 잡는 건 어느덧 버릇이다. 얼마간 걸으면 작은 마당 딸린 빈집이 보인다.) 지금부터 할까? 어서 오세요 연습.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 4:32</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>내가 먼저 들어갈 테니까 다녀왔어요, 해주면 안 돼?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 당신 몫만큼의 자리가 비워져 있을 때 비로소 외로움을 알게 되었으니까. 치사한 요구인 줄 알면서도 결국 바라고 마는 것이다. ) 같이 있어 달라고 해 주시면 안 돼요? ( 줄곧 당신께 머물던 시선을 그제야 주위로 옮긴다. 여기서 방울토마토도 키울 수 있으려나. 이내 조심스레 손을 놓아 준다. 꼴이 영락없이 당신 놓기 싫어하는 사람 같기도 하고⋯⋯. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 4:42</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>응. 그러면 노크할게요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(마당을 가로지르는 발걸음이 가볍다. 문을 열기 전에는 돌아보고서,) 같이 있어 줘. 나의 영원 동안에. (그런 말을 건넨다. 쑥스러운지 헛기침 한 번 하고는 집 안으로 들어간다. 당신은 이제 방울토마토가 자랄 이 마당을 건너와 그 안에서 기다리는 이를 위해 문을 두드리기만 하면 된다. 그것을 기다리는 시간이 나는 무척이나 기쁘다⋯⋯.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 5:25</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 하하⋯⋯. 평생을 부정해 왔던 것인데, 어째서 당신은 영원마저 기껍게 만드는지. 멀어져 가는 당신의 뒷모습을 보아도 더는 두렵지 않아 웃음 짓고 만다. 그렇게 마당을 건너 문 앞에 서서는 가볍게 노크한다. 문 너머에 서 있을 당신을 기대하면서. ) 다녀왔어요, 이데아.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 5:31</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(노크 소리가 들려오면 문을 연다. 문으로 단절되었던 두 세계는 다시 하나가 된다. 환하게 웃는 낯, 아주 오랫동안 기다려왔던 순간. 문 너머의 이에게 말한다.) 어서 와. 오래 기다렸어⋯⋯.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 5:51</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(말을 마치면 집안으로 당신을 이끈다.) 구경할래? 이제부터 우리 집인데.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 당신의 반겨 주는 인사로 이곳에 '우리'로서 존재한다. 그렇게 또다시 이 자리에 붙들어 둔다. 이끄면 이끌리는 대로 걸음을 옮기며 공간에 한참이나 시선을 빼앗긴 채 두리번거린다. ) 지금은 낯설지만 차차 익숙해지겠죠. 방의 용도는 정해 두셨어요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 5:55</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>해가 가장 잘 드는 방을 침실로 쓸까 했어. 아침 햇살에 깨어나고 싶어서. 그리고⋯⋯ 방은 따로 쓰는 게 좋을까. 개인 공간이 없으면 당신도 불편⋯ 할 테니까? (같이 써도 상관은 없지만. 굳이 입 밖으로 내지 않는 이유는 당신의 마음을 아직은 잘 모르기 때문이라고 해둔다. 거실에는 색 바랜 빨간 소파와 난로, 커다란 피아노가 보인다.) 집은 어떻게 꾸미고 싶어? 이미 가구가 조금 있기는 한데.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 6:27</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그럼 아침이 기대되겠어요. 저는 방이 따로 없어도 괜찮은데, 대신 이데아께서 주로 쓰실 방은 있었으면 좋겠어요. 그곳에 제 몫의 침대 시트도 깔아 두면 한결 푹신할 테고 베개도 많을수록 좋을 테고요. 또, 눈을 뜨자마자 아침 인사도 건네고 싶은데⋯⋯ 어때요? 저 이상한 잠버릇은 없는데. ( 말을 끝맺고는 슬적 눈치를 살폈던가. 요컨대 당신의 구역에 침범하여 같이 있고 싶다는 뜻이다. ) 편안한 공간이었으면 좋겠어요. 언제든 돌아올 장소이니 좋아하는 것들로 하나씩 채워 넣어요. 너무 적막하지만은 않았으면 했는데 피아노가 있어서 좋네요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 6:34</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>(눈치 살필 적에는 짓궂게 웃었다. 분명 이 집에 우리 둘뿐인데 마음이 소란하다.) 눈 뜨자마자 아침 인사 건네는 것도 좋고, 침대 같이 쓰는 것도 좋은데. 정말 당신 공간 없어도 돼? 그럼 당신이랑 나 싸우고 나서도 한 이불 아래서 같이 자야 해. 괜찮나. (은근슬쩍 떠보는 말이다.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 8:01</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>피아노 칠 줄 알아? 어렸을 때 배운 게 다지만 당신만 괜찮다면 가르쳐주고 싶어.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>이제는 함께 지내는 것이 익숙해져서 되려 개인 공간이 생기면 어색할 것 같아요. 싸운 상대를 방에서 재워 주실 생각도 해 주시고, 상냥하시네요. 꼴도 보기 싫으면 마당에서 자도 되는데. ( 싸운다면 당연히 원인 제공은 이쪽이지 않은가, 하는 생각. 여전히 눈치란 없고 듣고 싶은 말이 이 말이 맞냐는 듯이 물어보는 낯이다. )</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 8:15</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>연주곡은 듣기만 했지, 직접 쳐 볼 기회는 없었네요. 어떤 곡을 가르쳐 주실 건데요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>그러다 당신이 술래인 차례에서 내가 영영 멀리 떠나면 어떡하려고. 그리고 나는 꼴도 보기 싫은 사람을 굳이 내 옆에 둬야 하는 사람이라. (이쪽도 당연히 원인 제공은 당신이 할 것이라 생각한다. 듣고 싶은 말 따위 없었으므로 피아노 쪽으로 걸음 옮긴다.) 고양이 춤. 어려운 건 다 까먹어서 이런 것밖에 기억 안 나. 들어보면 알 텐데. (당신이 옆에 앉을 만한 자리를 비워둔다. 의자 툭툭 치는 모양새가 앉으라는 것 같다.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 9:52</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>( 그날이 오면 결국 이곳에 묶여 남는 것은 나뿐이겠구나. 생애 처음 받아 본 선물의 무게를 그제야 실감한다. ) 이곳이 이데아에게도 기꺼이 돌아오고 싶은 장소가 되었으면 좋겠네요. 얼굴을 보고 화가 난다면, 부르면 닿을 거리에 있을 테니까⋯⋯. ( 어쩐지 허탈하게 웃었던 것도 같다. 그 곁에 나란히 앉아 건반 하나를 가볍게 누른다. ) 그게 어려운 곡이 아니었어요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 10:00</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>어려운 곡 아닌데. (돌아보며 고개를 기울인다. 어깨가 아슬아슬하게 닿을 만한 거리에서는 굳이 음성을 높일 필요가 없다. 그러니 속삭이듯 한다.) 당신은 저 좋을 때는 떠나더니, 내가 떠나는 건 싫은가 봐.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 10:19</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>혼자가 된다는 것이 이토록 괴로운 일인 줄 너무 늦게 알아버렸어요. 그래서 더는 당신께서 저 때문에 외로움 느끼지 않았으면 좋겠다고 생각해서⋯⋯ ( 공백이 길어질 찰나에 손을 뗀다. ) 아주 곁에 머물러 주진 않을 거예요?</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 10:23</div></div>
+<div class="ttobot-status" data-account="@IDEA"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char2_1.png" alt=""></div><div class="ttobot-name">이데아</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>어떻게 할까. (짧게 묻는다.)</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 10:31</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>앞으로 이데아 없는 삶을 기억하고 싶지 않아요⋯⋯.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일 오후 10:40</div></div>
+<div class="ttobot-status" data-account="@2EON"><div class="ttobot-avatar-wrapper"><div class="ttobot-avatar"><img src="../images/char1_1.png" alt=""></div><div class="ttobot-name">이오</div></div><div class="ttobot-content"><div class="ttobot-content-text"><p>떠나지 말아요.</p></div><div class="ttobot-media"></div></div><div class="ttobot-time">2026년 12월 8일</div></div>
+</div>
+  <script src="../search.js"></script>
+  <script src="../manifest.js"></script>
+  <script src="../theme.js"></script>
+</body>
+</html>

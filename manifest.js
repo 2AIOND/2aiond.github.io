@@ -91,6 +91,10 @@ window.ENTY_MANIFEST = {
     "20261206.html": {
       "char1": "1",
       "char2": "1"
+    },
+    "20261208.html": {
+      "char1": "1",
+      "char2": "1"
     }
   },
   "logs": [
@@ -395,6 +399,24 @@ window.ENTY_MANIFEST = {
       "avatar": "../images/char2_1.png",
       "text": "(당신이 메모를 남겨두던 곳에 앉아 기다린다.)",
       "count": 39,
+      "gens": {
+        "char1": "1",
+        "char2": "1"
+      }
+    },
+    {
+      "file": "toots/20261208.html",
+      "month": 12,
+      "day": 8,
+      "part": null,
+      "label": "12월 8일",
+      "stamp": "2026년 12월 8일",
+      "account": "@IDEA",
+      "character": "char2",
+      "speaker": "이데아",
+      "avatar": "../images/char2_1.png",
+      "text": "생각해 봤는데, 같이 살면 좋겠다 싶어서. 당신은 돌아올 곳이 생기고 나는 그곳에 있으면 되니까. 생일 선물로 빈집을 주는 건 좀 그럴까.",
+      "count": 24,
       "gens": {
         "char1": "1",
         "char2": "1"
